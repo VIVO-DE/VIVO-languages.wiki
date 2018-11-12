@@ -10,7 +10,7 @@ Whilst there may be delays in implementing translations, it should be assumed th
 
 ## Installation
 
-# Using a Custom Vitro/VIVO Installer
+### Using a Custom Vitro/VIVO Installer
 
 To install a language pack, you need to make modifications to the installer projects. For this, you should be using a custom installer. If you are using a Vitro/VIVO release package, that does not contain an API directory, then this is effectively a custom installer.
 
