@@ -38,3 +38,13 @@ project/
 (In a configuration like this, I would install VIVO by going into the VIVO directory, and running "mvn clean install -s ../customer-settings.xml - this will then use my settings in custom-settings.xml to compile Vitro and VIVO from source, and use the custom installer, along with the language packs, to deploy the application.)
 
 The following instructions will assume that you are using a similar layout, however, if you are using a different directory structure, then you will need to adjust the paths accordingly.
+
+### Adding Languages to the Installer
+
+In using the German language repositories, you will need to make the following adjustments:
+
+1) Add the language repository(ies) as modules to the installer project.
+2) Add the home language artefacts as a dependency to the installer's home module.
+3) Add he webapp language artefacts as a dependency and overlay to the installer's webapp module.
+
+#### Adding Repositories as Modules
