@@ -44,7 +44,82 @@ The following instructions will assume that you are using a similar layout, howe
 In using the German language repositories, you will need to make the following adjustments:
 
 1) Add the language repository(ies) as modules to the installer project.
-2) Add the home language artefacts as a dependency to the installer's home module.
-3) Add he webapp language artefacts as a dependency and overlay to the installer's webapp module.
+2) Add the home language artifacts as a dependency to the installer's home module.
+3) Add he webapp language artifacts as a dependency and overlay to the installer's webapp module.
 
 #### Adding Repositories as Modules
+
+In your custom installer project, edit the pom.xml. Find the <modules> section and add module entries for each language repository, using the path to where you have cloned them. Assuming the directory layout above, your modules should look like this:
+
+    <modules>
+        <module>../Vitro-languages</module>
+        <module>../VIVO-languages</module>
+        <module>home</module>
+        <module>solr</module>
+        <module>webapp</module>
+    </modules>
+
+Note that the order is not important - Maven will sort the module order to satisfy the dependencies.
+
+By making this change, you are bringing the Maven projects from the language repositories into the Maven reactor of the installer, making their artifacts available to the other modules without first having to install or deploy them.
+
+#### Add the Home Language Artifacts
+
+Note: This step is only required for VIVO. If you are only using Vitro, you only need to add the webapp artifacts.
+
+In your custom installer project, edit the home/pom.xml file. Scroll down to the <dependencies> section, and insert the following dependency:
+
+        <dependency>
+            <groupId>org.vivoweb</groupId>
+            <artifactId>vivo-languages-home</artifactId>
+            <version>1.11.0-SNAPSHOT</version>
+            <type>tar.gz</type>
+        </dependency>
+
+Important: make sure that the version (as well as the groupId and artifactId) match that which is defined in the VIVO-languages project. If there is a mismatch, the installation will fail, saying that a dependency is not satisfied.
+
+#### Add the Webapp Language Artifacts
+
+In your custom installer project, edit the webapp/pom.xml file. Scroll down to the <dependencies> section, and insert the following dependencies:
+
+        <dependency>
+            <groupId>org.vivoweb</groupId>
+            <artifactId>vitro-languages-webapp</artifactId>
+            <version>1.11.0-SNAPSHOT</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>org.vivoweb</groupId>
+            <artifactId>vivo-languages-webapp</artifactId>
+            <version>1.11.0-SNAPSHOT</version>
+            <type>war</type>
+        </dependency>
+
+Important: make sure that the version (as well as the groupId and artifactId) match that which is defined in the Vitro-languages and VIVO-languages projects. If there is a mismatch, the installation will fail, saying that a dependency is not satisfied.
+
+Whilst in the webapp/pom.xml file, find the <overlays> section (it is a sub-entry of the <plugins> section), and insert the following:
+
+    <overlay>
+        <groupId>org.vivoweb</groupId>
+        <artifactId>vitro-languages-webapp</artifactId>
+        <type>war</type>
+    </overlay>
+    <overlay>
+        <groupId>org.vivoweb</groupId>
+        <artifactId>vivo-languages-webapp</artifactId>
+        <type>war</type>
+    </overlay>
+
+### Completing the Installation
+
+Once you have cloned the language repositories, and modified the project files, you will now be able to install a Vitro or VIVO with German language support. To do so, simply run the installation process as you normally would.
+
+e.g. mvn clean install -s ../custom-settings.xml
+
+If all is successful, you will see the Vitro-languages and VIVO-languages modules listed in the reactor summary, your VIVO home directory will have the German language in the rdf directory (e.g. rdf/applicationMetadata/everytime/classgroups_labels_de_DE.nt), and the web application will have the German properties files.
+
+To complete the installation, you need to edit your runtime.properties in your home or home/config directory, and add the German locale to the selectable locales entry:
+
+languages.selectableLocales = en_US, de_DE
+
+When you start VIVO, you will now have the language selector, with English and German available as options.
